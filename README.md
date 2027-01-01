@@ -4,11 +4,11 @@
 
 **Live demo:** https://nilamshinde252005.github.io/SignLanguage_ASL-TRANSLATOR/ (Chrome recommended, allow the camera)
 
-<!-- Demo GIF goes here: ![Demo](docs/demo.gif) -->
+![Signing "HELLO, MY NAME, N-I-L-A-M, HOW YOU" and watching the subtitles appear](docs/demo.gif)
 
 A website that watches you through your webcam and turns **American Sign Language** into subtitles, live in the browser. It reads all **26 fingerspelled letters** and short sentences like **"HELLO, MY NAME N-I-L-A-M"** and **"HOW YOU?"**.
 
-Three of its four models **I trained myself**, on recordings of my own hands that I made with a recorder built into the site.
+Three of its four models **I trained myself**, on recordings of my own hands and 5 other people's, in different lighting, directions and places, made with a recorder built into the site.
 
 - **Letters mode:** all 26 letters. 24 are still hand shapes; J and Z are drawn in the air, so a second model reads the movement.
 - **Signs mode:** 250 everyday signs from an open-source model, plus **NAME, MY, HOW and YOU** from my own sign model. After NAME it switches to Letters by itself so you can spell the name, then switches back.
@@ -18,7 +18,7 @@ Three of its four models **I trained myself**, on recordings of my own hands tha
 
 | Model | What it reads | Trained on | Tested on recordings it never studied |
 |---|---|---|---|
-| **Still letters** | 24 hand shapes (A–Y without J, Z) | ~18,000 camera frames of my hand from 7 recording sessions | **93%** on a separate exam session. The hand-written rules it replaced got 57%. |
+| **Still letters** | 24 hand shapes (A–Y without J, Z) | ~18,000 camera frames from 7 recording sessions (my hands and other people's) | **93%** on a separate exam session. The hand-written rules it replaced got 57%. |
 | **Moving letters** | J, Z or "other" | 96 moves (33 J, 30 Z, 33 other) | 8 of 9 held-back moves, and no wrong J or Z typed (a small test so far) |
 | **My signs** | NAME, MY, HOW, YOU or "other" | 164 sign clips | 32 of 32 held-back clips (same day as training, so expect less on new days) |
 
@@ -103,7 +103,7 @@ The tests in `src/lib/asl/__tests__/` cover:
 ## Limitations
 
 - Signs are read **one at a time**: you lower your hands between signs (HOW, hands down, YOU). Reading continuous signing needs a different kind of model, trained on whole signed sentences, and is the natural next step.
-- My models are trained on **one person: me**. They will be less accurate for other people until they're trained on more signers.
+- My models are trained on my hands and 5 other people's, but not yet **tested** on people whose hands they've never seen, so expect lower accuracy for new signers. That test is the next step.
 - The hardest letters are the ones where the thumb hides under the fingers (M, N, T) and E vs O.
 - It's a learning project, not an interpreter.
 
